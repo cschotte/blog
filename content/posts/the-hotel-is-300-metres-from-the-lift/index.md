@@ -1,14 +1,14 @@
 ---
 title: "Building a 3D ski map of Zermatt with MapLibre"
 seoTitle: "A 3D ski map with MapLibre and an Overture Maps extension"
-description: "Inside my Zermatt demo: terrain tiles, Swiss aerial imagery, selectable ski lifts, and a DuckDB query for adding Overture building footprints."
+description: "Inside my Zermatt demo: terrain tiles, Swiss aerial imagery, selectable ski lifts, and a DuckDB query for adding Overture building footprints at village scale."
 author: "Clemens Schotte"
 slug: "the-hotel-is-300-metres-from-the-lift"
 date: "2026-12-07T08:00:00Z"
 lastmod: "2026-12-07T10:52:00Z"
 tags: ["MapLibre", "Overture Maps", "DuckDB", "Cartography"]
 categories: ["Maps"]
-featuredImage: "zermatt-pistes.jpg"
+featuredImage: "featured-image.jpg"
 featuredImageAlt: "Zermatt ski demo showing hotel results beside aerial imagery with coloured pistes and lift stations."
 draft: false
 ---
