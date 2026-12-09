@@ -10,7 +10,7 @@ tags: ["PMTiles", "MapLibre", "CDN"]
 categories: ["Maps"]
 featuredImage: "featured-image.jpg"
 featuredImageAlt: "A highlighted byte range lifted from an illustrated tiled coastline."
-draft: false
+draft: true
 ---
 
 A map of the world sounds like a reasonable thing to put on a website. A world map in one enormous file sounds like a reasonable way to get an angry phone call from whoever pays the bandwidth bill.

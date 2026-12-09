@@ -10,7 +10,7 @@ tags: ["MapLibre", "Overture Maps", "DuckDB", "Cartography"]
 categories: ["Maps"]
 featuredImage: "featured-image.jpg"
 featuredImageAlt: "Zermatt ski demo showing hotel results beside aerial imagery with coloured pistes and lift stations."
-draft: false
+draft: true
 ---
 
 Hotel Plateau Rosa was a good pin to test my Zermatt ski map with. The coordinates I put in the demo are 7.74192° E, 46.01388° N. My point for the Zermatt lift station is 7.74160° E, 46.01360° N. That puts them roughly 40 metres apart on a flat map. It's a surprisingly precise answer for two points that say nothing about which door you walk out of.

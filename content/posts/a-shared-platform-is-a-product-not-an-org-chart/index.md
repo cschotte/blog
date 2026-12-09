@@ -10,7 +10,7 @@ tags: ["Product Management", "Platform Strategy", "Geospatial"]
 categories: ["Business"]
 featuredImage: "featured-image.jpg"
 featuredImageAlt: "Three illustrated maps showing different points, with dotted lines converging on one pedestrian entrance."
-draft: false
+draft: true
 ---
 
 Imagine a ferry terminal with three points on three maps. The first is where the ferry docks. The second is where cars queue. The third is a door pedestrians can actually walk through. All three are correct. Send someone with a suitcase to the first one and see how much they care.
