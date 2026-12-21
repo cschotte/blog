@@ -1,6 +1,6 @@
 ---
 title: "Resume Clemens Schotte"
-date: 2026-12-01
+date: 2026-12-21
 draft: false
 
 comment: false
@@ -8,81 +8,49 @@ comment: false
 tags: ["Resume", "CV", "About", "Profile"]
 ---
 
-## Product & Technology Leader
+# Clemens Schotte
 
-**Product strategy · Cloud platforms · Software engineering · Geospatial · AI**
+**Lead, Booking Maps at Booking.com** · The Hague, Netherlands
 
-The Hague, Netherlands | [LinkedIn](https://www.linkedin.com/in/cschotte/) | [Technical writing](https://clemens.ms/posts/)
+[LinkedIn](https://www.linkedin.com/in/cschotte/) · [GitHub](https://github.com/cschotte) · [Email](mailto:clemens@navatron.com) · [About me](https://clemens.ms/about/)
 
-### About me
+I’m a product leader and software architect with 25+ years of experience building software. At Microsoft, I helped developers bring location data into business applications through Azure Maps. Today, I lead Booking Maps at Booking.com.
 
-I started my career writing software. More than 25 years later, I still write software, but the questions I find most interesting have changed. What should we build? Why would someone use it? What is the right architecture? Where should we invest, and what should we deliberately stop doing?
+I work across product strategy and engineering. I set priorities with teams, design APIs and build prototypes to test how well a product helps people make decisions.
 
-I work at the intersection of product strategy and engineering. I have spent 17 years at Microsoft, worked with enterprise customers across different industries, helped shape a global cloud platform, and continued to experiment with new technologies through my own software projects.
+## Experience
 
-In Microsoft's Azure Maps product group, I worked directly with enterprise customers, the General Manager and engineering leadership to set the direction of Microsoft's enterprise mapping platform. My responsibility was product-wide: understanding customer problems, identifying commercial opportunities, choosing platform priorities and translating them into a roadmap across four engineering teams in the United States and Taiwan.
+### Booking.com · Lead, Booking Maps
 
-The best product decisions rarely come from looking at technology or customer requirements in isolation. They come from understanding both deeply enough to recognize the opportunities and the trade-offs. I am particularly interested in platforms that make difficult technology accessible to others: cloud services, APIs, developer tools, geospatial systems, data platforms and AI-enabled software.
+September 2026 – present
 
-I remain a builder. I prototype ideas, develop software, explore new programming languages and publish what I learn. I want to understand the technology well enough to challenge assumptions and the customer well enough to know which assumptions matter.
+I lead product direction for maps at Booking.com. My focus is helping travellers compare places to stay by making the surrounding area easier to understand. For example, a hotel might be 300 metres from a ski lift. Can you walk there in ski boots? Answering that question takes data about paths, terrain and entrances.
 
-### Selected product decisions
+### NavaTron · Product Lead
 
-#### Making Azure Maps easier to discover and adopt
+July 2025 – December 2026
 
-A capable platform is not enough if customers cannot see what it enables. I created the [Azure Maps Samples website](https://samples.azuremaps.com/) to make the platform's capabilities tangible. It provided developers with practical examples and gave Microsoft sales and account teams a way to demonstrate real use cases. The initiative contributed to accelerated API consumption and recurring revenue growth.
+I led product work at [NavaTron](https://navatron.com/), a software company building tools for fleet routing, SIM card management and Microsoft Dynamics 365 Business Central.
 
-#### Consolidating Microsoft's enterprise mapping portfolio
+### Microsoft · Senior Program Manager, Azure Maps
 
-Microsoft had two enterprise mapping platforms: Bing Maps for Enterprise and Azure Maps. I originated the proposal to retire the older enterprise platform and consolidate its capabilities on Azure Maps. Working with the General Manager, I shaped the migration strategy, capability priorities and future platform direction. The transition is now documented in [Microsoft's public migration guidance](https://learn.microsoft.com/azure/azure-maps/migrate-bing-maps-overview). This was a change to the enterprise mapping portfolio, not the consumer Bing Maps experience.
+September 2021 – January 2026
 
-#### Expanding the opportunity beyond mapping APIs
+I shaped the roadmap for Microsoft’s geospatial platform, working with customers and engineers to prioritise new capabilities. I helped integrate Azure Maps with Power BI, Microsoft Fabric and Dynamics 365 so customers could explore business data on a map.
 
-I authored a strategy for geospatial analytics as a growth opportunity beyond selling transactional API usage. The idea was to bring location intelligence closer to customer data and analytical workflows. This contributed to the product direction toward Microsoft Fabric and the emergence of geospatial analytics capabilities alongside customer data.
+### Microsoft · Cloud Architecture Consultant
 
-#### Treating privacy as a product capability
+February 2019 – September 2021
 
-I championed enterprise privacy and security investments, including GDPR and HIPAA compliance, regional data handling and Private Link/Private Endpoint support. For regulated customers, these are not secondary technical requirements. They influence whether a platform can be adopted at all.
+I led the initiative that put ABN AMRO’s first Azure Platform as a Service (PaaS) workload into production. I also rolled out Microsoft’s DevOps Dojo training programme globally at the bank and advised Nokia Networks on cloud architecture and deployment automation.
 
-### Professional experience
+### Earlier roles
 
-**Microsoft — Senior Product Manager, Azure Maps** | September 2021–January 2026
+- **Dropbox · Solutions Architect, Strategic Accounts (2017).** Advised enterprise customers across the Benelux on cloud collaboration.
+- **Microsoft · Senior Technical Evangelist, Senior Premier Field Engineer and Application Platform Consultant (2007–2017).** Helped software companies modernise applications and organised developer events with more than 2,500 attendees.
+- **LogicaCMG and Flink (2003–2006).** Built public-sector software, led web development projects and designed a custom content management system.
 
-Official title: Senior Program Manager. Product-wide responsibilities in the global Azure Maps product group, working remotely from the Netherlands with engineering teams in the US and Taiwan. Partnered with the General Manager, product marketing and feature PMs to set vision, roadmap and technical direction. Provided functional product leadership across four engineering teams. Engaged enterprise executives and account teams directly, represented Azure Maps in public-facing technical communications, simplified API pricing in collaboration with commercial colleagues, and aligned platform direction with Power BI, Fabric, Dynamics 365 and Teams.
+## Selected projects
 
-**Microsoft — Cloud Consultant / Architect** | February 2019–September 2021
-
-Guided enterprise customers through cloud modernization, architecture and DevOps adoption. Led a major bank's first production Azure PaaS workload and global DevOps Dojo rollout. Advised a telecom enterprise on Azure infrastructure, compliance as code and automated deployment.
-
-**Dropbox — Solutions Architect, Strategic Accounts** | February–December 2017
-
-Led technical presales for Dropbox Enterprise across Benelux, translating complex requirements into solutions that supported enterprise product adoption.
-
-**Microsoft — Senior Technical Evangelist** | April 2013–February 2017
-
-Built developer adoption initiatives for .NET, Windows and Azure, organized and delivered large developer events, and brought feedback from developers and software vendors into Microsoft product engineering.
-
-**Microsoft — Senior Premier Field Engineer** | July 2011–April 2013
-
-Advised software vendors on architecture, platform adoption, migration strategies and critical production issues.
-
-**Microsoft — Application Platform Consultant** | April 2007–July 2011
-
-Designed and delivered .NET-based enterprise modernization solutions across financial services, public sector, media and technology organizations.
-
-**Earlier career — Software engineering and technical leadership**
-
-Software Development Consultant at LogicaCMG, Lead Developer at Flink and Software Engineer at Amgate. Developed enterprise and public-sector applications, led web platform engineering, built a custom content management system and mentored developers.
-
-### Independent projects and writing
-
-I own NavaTron B.V., a Dutch software company through which I have explored product concepts, released software and undertaken freelance work. My independent projects keep me close to the process of turning ideas into working software.
-
-- [CaveRace 2](https://clemens.ms/caverace-2/): revisiting an earlier game and shipping a modern indie release, working across game design, programming and distribution.
-- [Azure Maps MCP server](https://clemens.ms/i-built-an-mcp-server-almost-without-writing-code/): experimenting with connecting AI agents to geospatial capabilities through the Model Context Protocol.
-- [Comprehension Debt](https://clemens.ms/ai-is-creating-a-new-kind-of-technical-debt/): examining why AI-generated code without corresponding human understanding creates a new engineering risk.
-- [More technical writing](https://clemens.ms/posts/): AI agents, cloud infrastructure, software development, game development and retro computing.
-
-### Education
-
-BSc Information Sciences & Technology, The Hague University of Applied Sciences. Native Dutch; full professional proficiency in English.
+- [Azure Maps MCP server](https://clemens.ms/i-built-an-mcp-server-almost-without-writing-code/) — I built a Model Context Protocol server that lets AI agents query Azure Maps for live location data.
+- [Semantic search for clemens.ms](https://clemens.ms/building-a-personal-ai-chat-assistant-with-semantic-search/) — I built an AI assistant that answers questions about my writing and cites the original posts.
