@@ -1,5 +1,6 @@
 ---
 title: "Commodore"
+description: "My route into software engineering started with a Commodore 64. I revisit BASIC, assembly, the Amiga and the lessons I learned from programming 8-bit computers."
 author: "Clemens Schotte"
 date: 2025-08-05
 

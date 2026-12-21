@@ -1,6 +1,8 @@
 ---
 title: "KPN Fiber Connection with Ubiquiti USG, IPTV and IPv6"
 seoTitle: "KPN Fiber with UniFi USG, IPTV and IPv6"
+description: "How I configured a Ubiquiti UniFi Security Gateway for my KPN fibre connection, including the SSH setup and network configuration for IPTV and IPv6 at home."
+technical: true
 author: "Clemens Schotte"
 date: 2020-05-25
 

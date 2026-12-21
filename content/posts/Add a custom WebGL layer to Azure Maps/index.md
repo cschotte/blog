@@ -1,5 +1,7 @@
 ---
 title: "Add a custom WebGL layer to Azure Maps"
+description: "Add a custom WebGL layer to Azure Maps, connect a renderer and account for map projection when drawing 3D objects and data visualisations in a web browser."
+technical: true
 author: "Clemens Schotte"
 date: 2022-10-11
 

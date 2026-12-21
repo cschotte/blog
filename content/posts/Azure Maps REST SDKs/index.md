@@ -1,5 +1,7 @@
 ---
 title: "Azure Maps REST SDKs"
+description: "Try the Azure Maps REST SDKs with a .NET console application. Create a MapsSearchClient, configure credentials and run a fuzzy search for a place or address."
+technical: true
 author: "Clemens Schotte"
 date: 2022-11-02
 

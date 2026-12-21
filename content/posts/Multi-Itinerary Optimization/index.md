@@ -1,6 +1,9 @@
 ---
 title: "Enhancing Logistics with Azure Maps and NVIDIA cuOpt for Multi-Itinerary Optimization"
 seoTitle: "Route Optimization with Azure Maps and NVIDIA cuOpt"
+description: "Combine Azure Maps travel times with NVIDIA cuOpt to plan efficient routes across multiple stops. Explore the travelling salesman problem with a working sample."
+selected: true
+technical: true
 author: "Clemens Schotte"
 date: 2024-05-22
 

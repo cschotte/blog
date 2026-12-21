@@ -1,6 +1,8 @@
 ---
 title: "Enabling Geospatial Intelligence in LLMs with Azure Maps and MCP"
 seoTitle: "Geospatial AI with Azure Maps and MCP"
+description: "Build a Model Context Protocol server in .NET and connect it to Azure Maps so a language model can call a tool to answer questions about real locations."
+technical: true
 author: "Clemens Schotte"
 date: 2025-07-21
 

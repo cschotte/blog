@@ -3,11 +3,7 @@ User-agent: *
 # Content usage preferences (https://contentsignals.org/)
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /person.json
-Allow: /projects.json
-Allow: /topics.json
-Allow: /ai-index.json
+# Public pages, feeds and machine-readable indexes share the same access.
+Allow: /
 
 Sitemap: {{ "/sitemap.xml" | absLangURL }}

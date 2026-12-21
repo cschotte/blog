@@ -1,5 +1,6 @@
 ---
 title: "Azure Maps Power BI update"
+description: "A walkthrough of geocoding in the Azure Maps visual for Power BI and how to add a pie chart layer to compare the composition of data at different locations."
 author: "Clemens Schotte"
 date: 2022-03-22
 

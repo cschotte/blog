@@ -1,19 +1,20 @@
 {{ define "main" }}
-<section class="profile">
+<section class="profile" id="clemens-schotte">
   <img src="{{ site.Params.home.avatar }}" width="80" height="80" alt="{{ site.Params.author.name }}" loading="eager">
   <div>
     <h1>{{ site.Params.home.title }}</h1>
-    <p>{{ site.Params.home.subtitle }}</p>
+    {{ with (partialCached "profile.html" .).current }}<p>{{ .title }} at {{ .employer }}</p>{{ end }}
     <p class="profile-links">
-      <a href="https://github.com/cschotte">GitHub</a>
-      <a href="https://www.linkedin.com/in/cschotte/">LinkedIn</a>
+      <a href="/about/">About</a>
+      <a href="/resume/">Resume</a>
+      <a rel="me" href="{{ site.Params.author.github }}">GitHub</a>
+      <a rel="me" href="{{ site.Params.author.linkedin }}">LinkedIn</a>
       <a href="{{ "index.xml" | absLangURL }}">RSS</a>
     </p>
   </div>
 </section>
 
-{{- $posts := where site.RegularPages "Section" "posts" -}}
-{{- $paginator := .Paginate $posts site.Params.home.paginate -}}
+{{- $paginator := partial "pager.html" . -}}
 <div class="post-list">
   {{- range $paginator.Pages }}
   {{ partial "article-card-featured.html" . }}

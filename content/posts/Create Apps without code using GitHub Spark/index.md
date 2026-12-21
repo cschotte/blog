@@ -1,5 +1,6 @@
 ---
 title: "Create Apps without code using GitHub Spark"
+description: "Follow an expense tracking example in GitHub Spark to see how a plain language description becomes a web app you can customise visually without writing code."
 author: "Clemens Schotte"
 date: 2025-07-28
 

@@ -1,5 +1,6 @@
 ---
 title: "WiFi Calling"
+description: "How WiFi Calling routes mobile calls through your home or office internet connection, when it helps with weak indoor coverage and how to enable it on a phone."
 author: "Clemens Schotte"
 date: 2020-07-16
 

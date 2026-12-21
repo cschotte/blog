@@ -1,7 +1,7 @@
 ---
 title: "AI Is Creating a New Kind of Technical Debt: Comprehension Debt"
 seoTitle: "AI Coding and the Rise of Comprehension Debt"
-description: "AI can generate code faster than ever, but speed without understanding creates a hidden form of technical debt. Learn why comprehension debt may become one of the biggest engineering challenges of the AI era."
+description: "AI can generate code faster than teams can understand it. How does that gap become comprehension debt, and what can engineers do to spot it in code reviews?"
 author: "Clemens Schotte"
 date: 2026-06-04
 

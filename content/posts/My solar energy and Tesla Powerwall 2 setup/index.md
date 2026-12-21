@@ -1,5 +1,6 @@
 ---
 title: "My solar energy and Tesla Powerwall 2 setup"
+description: "A look at my home solar panels and Tesla Powerwall 2, from picking the hardware and installing the system to monitoring how much power we generate and use."
 author: "Clemens Schotte"
 date: 2020-06-11
 

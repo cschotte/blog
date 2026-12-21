@@ -1,6 +1,7 @@
 ---
 title: "Why VS Code + GitHub Copilot Became My Developer Cockpit"
 seoTitle: "VS Code and GitHub Copilot: My Developer Cockpit"
+description: "How I work with GitHub Copilot in Visual Studio Code, including the prompts, editor settings and development tasks that help me write and review software."
 author: "Clemens Schotte"
 date: 2025-07-29
 

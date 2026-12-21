@@ -1,5 +1,6 @@
 ---
 title: "There is a New Style of Maps Across Microsoft"
+description: "A closer look at the vector map style shared by Azure Maps and other Microsoft products, with examples of how design choices affect the way people read a map."
 author: "Clemens Schotte"
 date: 2023-04-05
 

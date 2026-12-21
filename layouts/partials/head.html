@@ -12,5 +12,14 @@
 <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
 
 <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absLangURL }}" title="{{ site.Title }}">
-<link rel="canonical" href="{{ .Permalink }}">
+{{- if not .IsHome }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Title }}">
+{{- end }}{{ end }}
+<link rel="alternate" type="application/atom+xml" href="{{ "atom.xml" | absLangURL }}" title="{{ site.Title }}">
+<link rel="author" href="{{ absURL "/about/" }}">
+<link rel="describedby" type="text/plain" href="{{ absURL "/llms.txt" }}">
+<link rel="describedby" type="application/json" href="{{ absURL "/ai-index.json" }}">
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
+{{- end }}
 {{ partial "analytics.html" . }}

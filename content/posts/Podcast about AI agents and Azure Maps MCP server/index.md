@@ -1,5 +1,6 @@
 ---
 title: "Podcast about AI agents and Azure Maps MCP server"
+description: "I joined Wilfred Waters on Geospatial FM to discuss AI agents, why I built an Azure Maps MCP server and how language models can use live geospatial data."
 author: "Clemens Schotte"
 date: 2025-08-02
 

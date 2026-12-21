@@ -1,5 +1,8 @@
 ---
 title: "Storing and querying your geospatial data in Azure"
+description: "Compare Azure Cosmos DB, Azure SQL Database and Blob Storage for geospatial data, with examples of spatial queries, data processing and analytics on Azure."
+selected: true
+technical: true
 author: "Clemens Schotte"
 date: 2023-01-20
 

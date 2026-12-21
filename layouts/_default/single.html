@@ -1,10 +1,10 @@
 {{ define "main" }}
 {{- $isPost := eq .Section "posts" -}}
-<article>
+<article{{ if $isPost }} id="blogposting"{{ end }}>
   <header class="post-header">
     {{- if $isPost }}
-    {{- with index (.Params.categories | default slice) 0 }}
-    <a class="category" href="{{ (path.Join "/categories" . | urlize) | relLangURL }}">{{ . }}</a>
+    {{- with index (.GetTerms "categories") 0 }}
+    <a class="category" href="{{ .RelPermalink }}">{{ .Title }}</a>
     {{- end }}
     {{- end }}
     <h1>{{ .Title }}</h1>
@@ -43,10 +43,10 @@
 
   {{- if $isPost }}
   <footer class="post-footer">
-    {{- with .Params.tags }}
+    {{- with .GetTerms "tags" }}
     <ul class="tag-list">
       {{- range . }}
-      <li><a href="{{ (path.Join "/tags" . | urlize) | relLangURL }}">{{ . }}</a></li>
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{- end }}
     </ul>
     {{- end }}
@@ -57,6 +57,12 @@
       <a href="{{ (.OutputFormats.Get "markdown").RelPermalink }}">View Markdown source</a>
       {{- end }}
     </p>
+    {{- with partial "related.html" . }}
+    <nav aria-label="Related articles">
+      <h2>Related articles</h2>
+      <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+    </nav>
+    {{- end }}
     <nav class="post-nav">
       {{- with .PrevInSection }}
       <a href="{{ .RelPermalink }}"><span class="dir">&larr; Previous</span>{{ .Title }}</a>

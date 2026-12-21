@@ -1,5 +1,6 @@
 ---
 title: "Shipping CaveRace 1.5"
+description: "What it took to ship CaveRace 1.5 for Windows and macOS, from reading my old DOS source code to writing a fixed-timestep game loop with Odin and raylib."
 author: "Clemens Schotte"
 date: 2026-08-05
 lastmod: 2026-08-13

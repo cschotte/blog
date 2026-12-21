@@ -1,5 +1,7 @@
 ---
 title: "Generate PDF files with asp.net core on Azure"
+description: "Generate PDF files from HTML views in an ASP.NET Core application on Azure using wkhtmltopdf and Rotativa, from adding the files to rendering a PDF response."
+technical: true
 author: "Clemens Schotte"
 date: 2020-06-04
 

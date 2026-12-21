@@ -1,5 +1,6 @@
 ---
 title: "The Commodore 64 Ultimate Arrived"
+description: "Unboxing the Commodore 64 Ultimate, down to the keyboard, case and familiar details that brought back the experience of using my first home computer as a child."
 author: "Clemens Schotte"
 date: 2025-12-16
 

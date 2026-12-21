@@ -1,5 +1,6 @@
 ---
 title: "How Microsoft uses Azure Maps Creator"
+description: "How Microsoft used Azure Maps Creator to understand its office buildings, manage indoor spaces and support decisions about workplace use and sustainability."
 author: "Clemens Schotte"
 date: 2023-03-23
 

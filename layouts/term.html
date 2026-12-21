@@ -2,11 +2,11 @@
 <h1>{{ .Title }}</h1>
 {{ with .Content }}
 <div class="post-body">{{ . }}</div>
-{{ else with .Description }}
+{{ else with partial "description.html" . }}
 <div class="post-body"><p>{{ . }}</p></div>
 {{ end }}
 
-{{- $paginator := .Paginate .Pages -}}
+{{- $paginator := partial "pager.html" . -}}
 <div class="post-list">
   {{- range $paginator.Pages }}
   {{ partial "article-card.html" . }}

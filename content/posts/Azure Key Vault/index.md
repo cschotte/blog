@@ -1,5 +1,6 @@
 ---
 title: "Azure Key Vault"
+description: "How Azure Key Vault manages secrets and keys for applications, with notes on logging, backup and recovery, service limits and integration with DevOps pipelines."
 author: "Clemens Schotte"
 date: 2021-03-15
 

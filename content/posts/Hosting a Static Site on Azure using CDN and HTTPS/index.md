@@ -1,5 +1,7 @@
 ---
 title: "Hosting a Static Site on Azure using CDN and HTTPS"
+description: "Host a static website on Azure Storage, connect a content delivery network, configure a custom domain with Azure DNS and enable HTTPS for visitors to the site."
+technical: true
 author: "Clemens Schotte"
 date: 2020-05-28
 

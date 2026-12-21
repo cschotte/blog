@@ -1,0 +1,11 @@
+{{- $topics := slice -}}
+{{- range slice "categories" "tags" -}}
+  {{- $taxonomy := . -}}
+  {{- range (index site.Taxonomies .).Alphabetical -}}
+    {{- $links := slice -}}
+    {{- range .Pages.ByDate.Reverse }}{{ $links = $links | append .Permalink }}{{ end -}}
+    {{- $topics = $topics | append (dict "name" .Page.Title "taxonomy" $taxonomy "url" .Page.Permalink
+      "description" (partial "description.html" .Page) "links" $links) -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "topics" $topics | jsonify -}}

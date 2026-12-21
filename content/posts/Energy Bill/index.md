@@ -1,6 +1,7 @@
 ---
 title: "Lowering Your Energy Bill: How Combining Dynamic Pricing and Home Battery Storage Can Save You Money"
 seoTitle: "Cut Energy Bills with Dynamic Pricing and Batteries"
+description: "How dynamic electricity prices and a home battery can work together to reduce energy costs by changing when you charge, store and use power throughout the day."
 author: "Clemens Schotte"
 date: 2023-01-23
 

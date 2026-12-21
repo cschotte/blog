@@ -1,0 +1,5 @@
+{{- $description := .Description | default (.Summary | plainify | htmlUnescape | truncate 200) -}}
+{{- if and (not $description) (eq .Kind "term") -}}
+  {{- $description = printf "Browse posts and pages about %s by %s. %s" .Title site.Title site.Params.description -}}
+{{- end -}}
+{{- return (strings.TrimSpace ($description | default site.Params.description | replaceRE `\s+` " ")) -}}

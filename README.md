@@ -19,16 +19,92 @@ This is the source code for my personal blog hosted at [clemens.ms](https://clem
 ├── layouts/                 # Custom Hugo templates (the theme)
 │   ├── _default/            # baseof, single, list, term, taxonomy, markdown output
 │   ├── partials/             # head, header, footer, article-card, article-meta, seo, json-ld, comments
-│   ├── index.html, index.json, index.llms.txt, index.llmsfull.txt
+│   ├── index.*              # homepage, Atom, JSON catalogs and Markdown guides
 │   └── robots.txt, sitemap.xml, 404.html
 ├── assets/
 │   ├── css/main.css         # entire stylesheet (no framework, no build step)
 │   └── js/theme.js          # theme toggle, code copy button, native share
-├── data/llms.yaml           # curated bio/project text used by the llms.txt templates
 ├── static/                  # favicons, images, fonts (self-hosted Roboto), self-hosted KaTeX
 ├── hugo.toml                # Hugo configuration
 └── README.md                # This file
 ```
+
+## Search, identity and feeds
+
+Hugo builds the site without a separate indexing service. The HTML, bylines,
+canonical links, social cards, sitemap, RSS and Atom feeds work without client
+JavaScript. Each article points to the same personal author and publisher,
+`https://clemens.ms/#clemens-schotte`. About and Resume are profile pages. The
+homepage and archives list writing. Employers are organizations connected to
+the person, never the publishers of the site.
+
+### Editing
+
+- Keep the short biography and expertise in [About](content/about.md). Keep
+  account URLs, email and portrait in [hugo.toml](hugo.toml).
+- [Resume](content/resume.md) supplies the job history. Use a heading such as
+  `### Employer · Job title`, a blank line, `Month YYYY – present` or
+  `Month YYYY – Month YYYY`, a blank line and a paragraph describing the role.
+  [The profile partial](layouts/partials/profile.html) uses the first paragraph
+  for each role and expects exactly one current role. Keep `earlierEmployers`
+  in sync with employers mentioned only in the short earlier roles list.
+  When changing jobs, update the visible introductions and descriptions on both
+  pages and set an accurate `lastmod`. Review the generated profile in the build.
+- Write a specific post description and choose tags and categories. Set
+  `technical: true` for tutorials and technical guides that also qualify as
+  [TechArticle](https://schema.org/TechArticle). Set `selected: true` to feature
+  an article in the guide. Shared tags drive the related links, including
+  links from older posts to newer work.
+- Use `date` for publication and `lastmod` for substantive changes. With no
+  explicit update, Hugo falls back to the content date. Build time and checkout
+  timestamps are unsuitable modification dates.
+- Use `draft: true` for unpublished material. A renderable page marked
+  `private: true` fails the build. Keep confidential files out of the repository,
+  page bundles and `static/`. Production uses Hugo's normal publication filters.
+  Never upload a draft preview or reuse its output directory.
+
+### Outputs
+
+| Path | Contents |
+| --- | --- |
+| `/sitemap.xml` | Canonical HTML pages. Pagination is linked from the archives. |
+| `/index.xml`, `/atom.xml` | RSS with full posts and Atom with summaries and canonical links. |
+| `/index.json` | Existing Azure AI Search record array, with plain text and stable document IDs. |
+| `/person.json`, `/ai-index.json` | Shared author, roles, profile links and expertise. Version 2 of the site index adds every published article, dates, topics, source and related URLs. |
+| `/topics.json` | Hugo tag and category pages with their published members. |
+| `/projects.json` | Curated project facts, screenshots and repository links in `static/`. Check these when project details change. |
+| `/llms.txt` | Short guide with selected articles and recent additions. |
+| `/llms-full.txt` | About, Resume and each published post once, using the same Markdown as each page’s `index.md`. |
+
+The JSON catalogs are site-specific. Consumers of the former static catalogs
+should read `author.current`, `author.previous` and `author.bio` from the
+versioned index. [llms.txt](https://llmstxt.org/) is a proposal and the full
+export is a convenience for retrieval tools. Neither is required by
+[Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+The established discovery paths are crawlable HTML, links, feeds, sitemaps
+and structured data. See Google’s guidance for
+[articles](https://developers.google.com/search/docs/appearance/structured-data/article),
+[profiles](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
+and [pagination](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading).
+
+### Crawler access
+
+[robots.txt](layouts/robots.txt) retains public access for all user agents
+and the existing `search=yes, ai-input=yes, ai-train=yes` preferences.
+[Content Signals](https://contentsignals.org/) are voluntary extensions to
+[robots.txt](https://www.rfc-editor.org/rfc/rfc9309.html). Training remains
+allowed. Obtain the owner's explicit approval before changing that choice.
+
+| Provider | Search and indexing | User requests | Training or other controls |
+| --- | --- | --- | --- |
+| [Google](https://developers.google.com/search/docs/appearance/ai-features) | Googlebot, including AI features of Search | Varies by service | [Google-Extended](https://developers.google.com/crawling/docs/google-extended) is a product token covering training and certain grounding uses outside Search. |
+| [Microsoft](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a) | Bingbot for Bing and Copilot search | Varies by service | [Microsoft AI preferences](https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d) distinguish training and grounding from crawl access. |
+| [OpenAI](https://developers.openai.com/api/docs/bots) | OAI-SearchBot | ChatGPT-User | GPTBot for potential training |
+| [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Claude-SearchBot | Claude-User | ClaudeBot for potential training |
+| [Perplexity](https://docs.perplexity.ai/guides/bots) | PerplexityBot | Perplexity-User | Neither agent is a foundation model training crawler. |
+
+User-triggered retrieval may follow different rules from scheduled crawling.
+A local policy check cannot test edge firewall behavior, indexing or citations.
 
 ## Search titles
 
@@ -53,11 +129,17 @@ summary or the site description.
 Build and check the rendered HTML before publishing:
 
 ```sh
-hugo --destination /tmp/clemens-blog-seo --cleanDestinationDir
-python3 scripts/check_meta_descriptions.py /tmp/clemens-blog-seo
+out=$(mktemp -d)
+hugo --minify --environment production --destination "$out"
+python3 scripts/check_meta_descriptions.py "$out"
+python3 scripts/check_discovery.py "$out"
 ```
 
-The check fails for missing, duplicate, or short description tags and mismatched
+The discovery check uses Hugo and Python 3.9+ with the standard library. It compares
+published pages with the generated indexes, checks internal links and author
+references, parses JSON-LD and XML, and checks crawler access.
+
+The description check fails for missing, duplicate, or short description tags and mismatched
 social descriptions. It skips redirects and pages marked `noindex`. Descriptions
 over 160 characters are reported as informational: the target is an editorial
 guideline, and existing article summaries may be longer.
@@ -86,16 +168,20 @@ push to `main`. Local commits deploy once pushed to GitHub. Pull requests target
 **Run workflow** on `main` in the repository's Actions tab.
 
 The workflow installs a pinned Hugo Extended release, verifies its download
-checksum, builds the production site, and runs the meta-description check. A
+checksum, builds the production site, and runs both checks. A
 successful build is saved as a GitHub artifact for 14 days. The deployment job
 uploads assets before HTML to the `clemens` storage account's `$web` container,
 then purges the `clemens` endpoint in the `navatron` Front Door profile. It waits
-for the live homepage to match the generated HTML before reporting success.
+for the live homepage, profile pages, indexes, sitemap, robots file, guides
+and feeds to match the build byte for byte before reporting success.
 
 Deployments run one at a time and an active upload is allowed to finish. Queued
 builds superseded by a newer `main` commit skip deployment. Uploads overwrite
 matching blob paths and retain existing files absent from the new build. To
-remove a published URL, explicitly remove its blob or publish a redirect. Files
+withdraw an article, review its HTML, Markdown, resources, obsolete topic
+archives, RSS feeds and pagination aliases manually. Remove retired blobs or
+publish appropriate redirects, then purge Front Door and verify live responses.
+Marking a post as a draft only excludes it from future builds. Files
 have a five-minute browser cache lifetime; the Front Door purge refreshes edge
 caches after deployment.
 

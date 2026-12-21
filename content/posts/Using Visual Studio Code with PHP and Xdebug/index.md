@@ -1,5 +1,7 @@
 ---
 title: "Using Visual Studio Code with PHP and Xdebug"
+description: "Set up a PHP development environment on Windows with Visual Studio Code, Xdebug and IIS Express, then run a web app and step through the code in the debugger."
+technical: true
 author: "Clemens Schotte"
 date: 2020-06-08
 

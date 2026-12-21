@@ -1,202 +1,73 @@
-{{- $siteURL := site.BaseURL -}}
-{{- $personID := printf "%s#clemens-schotte" $siteURL -}}
-{{- $websiteID := printf "%s#website" $siteURL -}}
-{{- $blogID := printf "%s#blog" $siteURL -}}
-{{- $navatronID := printf "%s#navatron" $siteURL -}}
-{{- $canonicalDescription := "Clemens Schotte is a Dutch software engineer, platform builder, and founder of NavaTron B.V., with experience in Microsoft technologies, .NET, Azure, Business Central, SaaS products, AI-assisted software development, and independent technical projects." -}}
-{{- $sameAs := slice "https://github.com/cschotte" "https://www.linkedin.com/in/cschotte/" -}}
-{{- $person := dict
-    "@type" "Person"
-    "@id" $personID
-    "name" "Clemens Schotte"
-    "url" (absURL "/")
-    "image" (absURL "/images/clemens.jpg")
-    "email" "mailto:clemens@navatron.com"
-    "jobTitle" (slice "Founder" "Software Engineer" "Platform Builder" "Technology Architect")
-    "description" $canonicalDescription
-    "nationality" (dict "@type" "Country" "name" "Netherlands")
-    "address" (dict "@type" "PostalAddress" "addressLocality" "The Hague" "addressCountry" "NL")
-    "sameAs" $sameAs
-    "knowsAbout" (slice "Microsoft Azure" ".NET" "C#" "Azure Maps" "Microsoft Dynamics 365 Business Central" "SaaS" "AI-assisted software development" "Model Context Protocol" "Geospatial systems" "DevOps" "Infrastructure as Code" "Zig" "Retro computing" "Game development")
-    "affiliation" (dict "@id" $navatronID)
--}}
-{{- $navatron := dict
-    "@type" "Organization"
-    "@id" $navatronID
-    "name" "NavaTron B.V."
-    "founder" (dict "@id" $personID)
-    "description" "NavaTron B.V. is associated with Clemens Schotte's current work in product strategy, program execution, cloud modernization, AI-enabled automation, SaaS platforms, route optimization, business process digitization, and Microsoft Dynamics 365 Business Central extensibility."
--}}
-{{- $website := dict
-    "@type" "WebSite"
-    "@id" $websiteID
-    "name" "Clemens Schotte"
-    "url" (absURL "/")
-    "description" "Personal technical blog and professional website for Clemens Schotte."
-    "inLanguage" site.Language.Lang
-    "author" (dict "@id" $personID)
-    "publisher" (dict "@id" $personID)
-    "potentialAction" (dict "@type" "ReadAction" "target" (slice (absURL "/posts/")))
--}}
-{{- $blog := dict
-    "@type" "Blog"
-    "@id" $blogID
-    "name" "Clemens Schotte Blog"
-    "url" (absURL "/")
-    "description" site.Params.description
-    "inLanguage" site.Language.Lang
-    "author" (dict "@id" $personID)
-    "publisher" (dict "@id" $personID)
-    "isPartOf" (dict "@id" $websiteID)
--}}
-{{- $graph := slice $person $navatron $website $blog -}}
-{{- if or .IsHome (and .IsPage (in (slice "about" "resume") .File.BaseFileName)) -}}
-    {{- $profile := dict
-        "@type" "ProfilePage"
-        "@id" (printf "%s#profile" .Permalink)
-        "url" .Permalink
-        "name" .Title
-        "description" $canonicalDescription
-        "mainEntity" (dict "@id" $personID)
-        "isPartOf" (dict "@id" $websiteID)
-    -}}
-    {{- $graph = $graph | append $profile -}}
+{{- $m := .meta -}}
+{{- $p := partialCached "profile.html" .page -}}
+{{- $author := dict "@id" $p.id -}}
+{{- $web := dict "@id" (absURL "/#website") -}}
+{{- $blog := dict "@id" (absURL "/#blog") -}}
+{{- $company := dict "@type" "Organization" "@id" (absURL (printf "/#%s" (urlize $p.current.employer))) "name" $p.current.employer -}}
+{{- $past := slice -}}
+{{- range $p.formerEmployers -}}
+  {{- $past = $past | append (dict "@type" "Organization" "@id" (absURL (printf "/#%s" (urlize .))) "name" .) -}}
 {{- end -}}
-{{- if and .IsPage (eq .Section "posts") -}}
-    {{- $images := slice -}}
-    {{- with .Params.featuredImage -}}
-        {{- with $.Resources.GetMatch . -}}
-            {{- $images = $images | append .Permalink -}}
-        {{- end -}}
-    {{- else -}}
-        {{- with .Resources.GetMatch "featured-image*" -}}
-            {{- $images = $images | append .Permalink -}}
-        {{- end -}}
+{{- $person := dict "@type" "Person" "@id" $p.id "name" $p.name "url" $p.url "image" $p.image
+  "description" $p.bio "sameAs" $p.sameAs "knowsAbout" $p.expertise "jobTitle" $p.current.title
+  "worksFor" $company "alumniOf" $past "mainEntityOfPage" (dict "@id" (printf "%s#profile" $p.url)) -}}
+{{- $common := dict "inLanguage" site.Language.Lang "author" $author "publisher" $author -}}
+{{- $website := merge $web $common (dict "@type" "WebSite" "url" site.BaseURL "name" site.Title "description" site.Params.description) -}}
+{{- $posts := site.GetPage "/posts" -}}
+{{- $journal := merge $blog $common (dict "@type" "Blog" "url" $posts.Permalink "name" (printf "%s’s blog" site.Title)
+  "description" $posts.Description "isPartOf" $web) -}}
+{{- $graph := slice $person $website $journal -}}
+{{- with .page -}}
+  {{- $type := "WebPage" -}}
+  {{- if (not .IsPage) }}{{ $type = "CollectionPage" }}{{ end -}}
+  {{- if $m.profile }}{{ $type = "ProfilePage" }}{{ end -}}
+  {{- $id := printf "%s#%s" $m.url (cond $m.profile "profile" "webpage") -}}
+  {{- $page := merge $common (dict "@type" $type "@id" $id "url" $m.url "name" $m.title
+    "description" $m.description "isPartOf" $web) -}}
+  {{- if .IsPage -}}
+    {{- $page = merge $page (dict "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- if $m.profile -}}
+    {{- $page = merge $page (dict "mainEntity" $author) -}}
+  {{- else if $m.post -}}
+    {{- $posting := dict "@id" (printf "%s#blogposting" $m.url) -}}
+    {{- $types := slice "BlogPosting" -}}
+    {{- if .Params.technical }}{{ $types = $types | append "TechArticle" }}{{ end -}}
+    {{- $topics := slice -}}
+    {{- range union (.GetTerms "tags") (.GetTerms "categories") -}}
+      {{- $topics = $topics | append (dict "@type" "DefinedTerm" "@id" (printf "%s#term" .Permalink) "name" .Title "url" .Permalink) -}}
     {{- end -}}
-    {{- $posting := dict
-        "@type" "BlogPosting"
-        "@id" (printf "%s#blogposting" .Permalink)
-        "headline" .Title
-        "url" .Permalink
-        "mainEntityOfPage" .Permalink
-        "description" (.Description | default (.Summary | plainify))
-        "datePublished" (.PublishDate.Format "2006-01-02T15:04:05-07:00")
-        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
-        "author" (dict "@id" $personID)
-        "publisher" (dict "@id" $personID)
-        "isPartOf" (dict "@id" $blogID)
-        "keywords" (.Params.tags | default slice)
-        "articleSection" (.Params.categories | default slice)
-    -}}
-    {{- with $images -}}
-        {{- $posting = merge $posting (dict "image" .) -}}
+    {{- $article := merge $posting $common (dict "@type" $types "headline" .Title "url" $m.url
+      "mainEntityOfPage" (dict "@id" $id) "description" $m.description "image" $m.image
+      "datePublished" $page.datePublished "dateModified" $page.dateModified "isPartOf" $blog
+      "keywords" (.Params.tags | default slice) "articleSection" (.Params.categories | default slice) "about" $topics) -}}
+    {{- $graph = $graph | append $article -}}
+    {{- $page = merge $page (dict "mainEntity" $posting) -}}
+    {{- $links := slice -}}
+    {{- range partial "related.html" . }}{{ $links = $links | append .Permalink }}{{ end -}}
+    {{- with $links }}{{ $page = merge $page (dict "relatedLink" .) }}{{ end -}}
+  {{- else if eq .Kind "term" -}}
+    {{- $page = merge $page (dict "about" (dict "@type" "DefinedTerm" "@id" (printf "%s#term" .Permalink)
+      "name" .Title "url" .Permalink "description" (partial "description.html" .))) -}}
+  {{- end -}}
+  {{- if (not .IsPage) -}}
+    {{- $listed := .Pages -}}
+    {{- with $m.pager }}{{ $listed = .Pages }}{{ end -}}
+    {{- $items := slice -}}
+    {{- range $i, $item := $listed -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" .Permalink "name" .Title) -}}
     {{- end -}}
-    {{- $about := slice -}}
-    {{- range (.Params.tags | default slice) -}}
-        {{- $tagName := . -}}
-        {{- $tagPath := printf "/tags/%s" (urlize $tagName) -}}
-        {{- $term := dict "@type" "DefinedTerm" "name" $tagName -}}
-        {{- with site.GetPage $tagPath -}}
-            {{- $term = merge $term (dict
-                "@id" (printf "%s#term" .Permalink)
-                "url" .Permalink
-                "description" .Description
-            ) -}}
-        {{- end -}}
-        {{- $about = $about | append $term -}}
+    {{- $page = merge $page (dict "mainEntity" (dict "@type" "ItemList" "itemListElement" $items)) -}}
+  {{- end -}}
+  {{- if not .IsHome -}}
+    {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" site.Title "item" site.BaseURL) -}}
+    {{- with .Parent -}}
+      {{- if not .IsHome }}{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end -}}
     {{- end -}}
-    {{- with $about -}}
-        {{- $posting = merge $posting (dict "about" .) -}}
-    {{- end -}}
-    {{- $graph = $graph | append $posting -}}
-    {{- if eq .Title "CaveRace" -}}
-        {{- $software := dict
-            "@type" "SoftwareApplication"
-            "@id" (printf "%s#software" .Permalink)
-            "name" "CaveRace"
-            "url" "https://caverace.com/"
-            "description" "CaveRace is a classic maze-based MS-DOS game originally developed in 1997 by Clemens Schotte with other students. The MS-DOS version was written mainly in Borland C 3.1 with some x86 assembly graphics routines."
-            "applicationCategory" "GameApplication"
-            "operatingSystem" (slice "MS-DOS" "Windows" "Windows Phone 7")
-            "programmingLanguage" (slice "C" "x86 assembly" "C#")
-            "author" (dict "@id" $personID)
-            "codeRepository" "https://github.com/NavaTron/CaveRace"
-            "image" (slice (absURL "/caverace/demo1.png") (absURL "/caverace/demo2.png") (absURL "/caverace/demo3.png"))
-        -}}
-        {{- $graph = $graph | append $software -}}
-    {{- else if in (slice "Enabling Geospatial Intelligence in LLMs with Azure Maps and MCP" "I Built an MCP Server (Almost) Without Writing Code") .Title -}}
-        {{- $creative := dict
-            "@type" "CreativeWork"
-            "@id" (printf "%s#azure-maps-mcp" .Permalink)
-            "name" "Azure Maps MCP Server"
-            "url" .Permalink
-            "description" "A Model Context Protocol server concept and project that exposes Azure Maps capabilities to AI agents."
-            "author" (dict "@id" $personID)
-            "programmingLanguage" (slice "C#" ".NET")
-            "codeRepository" "https://github.com/cschotte/azure-maps-mcp"
-        -}}
-        {{- $graph = $graph | append $creative -}}
-    {{- end -}}
-{{- else if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
-    {{- $description := .Description | default (.Summary | plainify) -}}
-    {{- $collection := dict
-        "@type" "CollectionPage"
-        "@id" (printf "%s#collection" .Permalink)
-        "name" .Title
-        "url" .Permalink
-        "description" $description
-        "isPartOf" (dict "@id" $websiteID)
-    -}}
-    {{- if eq .Kind "term" -}}
-        {{- $termSetURL := printf "/%s/" .Data.Plural | absURL -}}
-        {{- $definedTerm := dict
-            "@type" "DefinedTerm"
-            "@id" (printf "%s#term" .Permalink)
-            "name" .Title
-            "url" .Permalink
-            "description" $description
-            "inDefinedTermSet" (dict
-                "@type" "DefinedTermSet"
-                "name" (.Data.Plural | humanize | title)
-                "url" $termSetURL
-            )
-        -}}
-        {{- $items := slice -}}
-        {{- range $index, $page := .Pages -}}
-            {{- $items = $items | append (dict
-                "@type" "ListItem"
-                "position" (add $index 1)
-                "name" $page.Title
-                "url" $page.Permalink
-            ) -}}
-        {{- end -}}
-        {{- $collection = merge $collection (dict
-            "about" $definedTerm
-            "mainEntity" (dict
-                "@type" "ItemList"
-                "numberOfItems" (len $items)
-                "itemListElement" $items
-            )
-        ) -}}
-    {{- else -}}
-        {{- $terms := slice -}}
-        {{- range .Data.Terms.Alphabetical -}}
-            {{- $terms = $terms | append (dict
-                "@type" "DefinedTerm"
-                "name" .Page.Title
-                "url" .Page.Permalink
-                "description" .Page.Description
-            ) -}}
-        {{- end -}}
-        {{- $collection = merge $collection (dict
-            "mainEntity" (dict
-                "@type" "DefinedTermSet"
-                "name" .Title
-                "url" .Permalink
-                "hasDefinedTerm" $terms
-            )
-        ) -}}
-    {{- end -}}
-    {{- $graph = $graph | append $collection -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" $m.url) -}}
+    {{- $page = merge $page (dict "breadcrumb" (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumbs" $m.url) "itemListElement" $crumbs)) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $page -}}
 {{- end -}}
-{{- dict "@context" "https://schema.org" "@graph" $graph | jsonify (dict "indent" "  ") | printf "<script type=\"application/ld+json\">%s</script>" | safeHTML -}}
+{{- dict "@context" "https://schema.org" "@graph" $graph | jsonify | printf "<script type=\"application/ld+json\">%s</script>" | safeHTML -}}

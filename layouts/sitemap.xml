@@ -28,9 +28,4 @@
             {{- end -}}
         </url>
     {{- end -}}
-    {{- range slice "llms.txt" "llms-full.txt" "person.json" "projects.json" "topics.json" "ai-index.json" -}}
-        <url>
-            <loc>{{ . | absLangURL }}</loc>
-        </url>
-    {{- end -}}
 </urlset>

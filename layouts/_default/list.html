@@ -2,8 +2,7 @@
 <h1>{{ .Title }}</h1>
 {{ with .Content }}<div class="post-body">{{ . }}</div>{{ end }}
 
-{{- $pages := where .Pages "Section" "posts" -}}
-{{- $paginator := .Paginate $pages -}}
+{{- $paginator := partial "pager.html" . -}}
 <div class="post-list">
   {{- range $paginator.Pages }}
   {{ partial "article-card.html" . }}

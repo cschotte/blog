@@ -1,5 +1,7 @@
 ---
 title: "Azure Maps Creator onboarding"
+description: "Follow the Azure Maps Creator onboarding process to turn a building’s static floor plans into an interactive indoor map that you can use in your application."
+technical: true
 author: "Clemens Schotte"
 date: 2023-03-27
 
@@ -35,6 +37,6 @@ After these steps, you'll have a drawing package ready for Azure Maps Creator. T
 
 ## Azure Maps Creator
 
-The simplified drawing package requirements and Azure Maps Creator onboarding tool are some of the many helpful additions we have made to Azure Maps Creator to offer an even better experience for our customers. It enables the transformation of static building floorplans into interactive experiences and smart spaces to enhance productivity, efficiency, and comfort. We are using it ourselves [How Microsoft uses Azure Maps Creator](/how-microsoft-uses-azure-maps-creator) and are excited to share this technology with you to see how you will use it for indoor mapping scenarios.
+The simplified drawing package requirements and Azure Maps Creator onboarding tool are some of the many helpful additions we have made to Azure Maps Creator to offer an even better experience for our customers. It enables the transformation of static building floorplans into interactive experiences and smart spaces to enhance productivity, efficiency, and comfort. We are using it ourselves [How Microsoft uses Azure Maps Creator](/how-microsoft-uses-azure-maps-creator/) and are excited to share this technology with you to see how you will use it for indoor mapping scenarios.
 
 ![floorplan](floorplan.png)

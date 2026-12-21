@@ -1,5 +1,6 @@
 ---
 title: "Terms of Use"
+description: "Read the terms for using clemens.ms, including how to reuse articles and code samples, participate in comments and contact Clemens Schotte about copyright."
 date: 2026-08-20
 lastmod: 2026-08-20
 comment: false

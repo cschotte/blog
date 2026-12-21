@@ -1,0 +1,10 @@
+{{/* Hugo uses the first pagination call for the entire page, including its head. */}}
+{{- $pager := false -}}
+{{- if .IsHome -}}
+  {{- $pager = .Paginate (where site.RegularPages "Section" "posts") site.Params.home.paginate -}}
+{{- else if eq .Kind "section" -}}
+  {{- $pager = .Paginate (where .Pages "Section" "posts") -}}
+{{- else if eq .Kind "term" -}}
+  {{- $pager = .Paginate .Pages -}}
+{{- end -}}
+{{- return $pager -}}

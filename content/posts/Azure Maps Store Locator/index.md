@@ -1,6 +1,7 @@
 ---
 title: "Help customers find your business with the Azure Maps Store Locator"
 seoTitle: "Help Customers Find You with Azure Maps Locator"
+description: "Explore the Azure Maps Store Locator sample, from displaying a few shops on a map to searching and filtering thousands of business locations across a network."
 author: "Clemens Schotte"
 date: 2023-10-16
 

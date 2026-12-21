@@ -1,5 +1,6 @@
 ---
 title: "Privacy Policy"
+description: "Learn how clemens.ms handles data when you read articles, watch videos or leave comments, including analytics, cookie choices and your privacy rights."
 date: 2026-08-20
 lastmod: 2026-08-20
 comment: false

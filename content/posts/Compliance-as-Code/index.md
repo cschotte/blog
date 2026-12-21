@@ -1,5 +1,7 @@
 ---
 title: "Compliance as Code"
+description: "How to turn compliance requirements into automated tests for cloud infrastructure, with examples of testing Azure deployments and enforcing policies in code."
+technical: true
 author: "Clemens Schotte"
 date: 2021-03-22
 

@@ -1,5 +1,22 @@
 ---
 title: "About Me"
+seoTitle: "About"
+description: "Clemens Schotte leads Booking Maps at Booking.com. He’s a Dutch engineer and product leader who worked on Azure Maps and cloud architecture at Microsoft."
+expertise:
+  - Technical product management
+  - Product strategy
+  - Travel technology
+  - Mapping platforms
+  - Location intelligence
+  - Geospatial data
+  - Microsoft Azure Maps
+  - Cloud architecture
+  - Distributed systems
+  - Software engineering
+  - .NET
+  - APIs and developer platforms
+  - AI agents and semantic search
+  - Retro computing
 date: 2026-12-21
 draft: false
 comment: false
@@ -23,6 +40,8 @@ At Microsoft, I spent a lot of time thinking about what developers needed to bui
 ![Clemens at Microsoft](/images/microsoft.jpg)
 
 I still like to write code when I’m working through a product idea. Take that ski trip. I could spend hours discussing whether a map needs 3D terrain. I’d much rather build a prototype, put two hotels on opposite sides of a slope and see whether the extra dimension actually helps me choose between them.
+
+You can read more about [my work in product and engineering](/resume/) or browse [my articles on Azure Maps](/tags/azure-maps/).
 
 ## I blame my dad for the rest
 

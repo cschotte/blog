@@ -1,6 +1,7 @@
 ---
 title: "Protect your web applications using Azure Application Gateway"
 seoTitle: "Secure Web Apps with Azure Application Gateway"
+description: "When to use Azure Application Gateway as a reverse proxy, how its web application firewall protects traffic and where it fits in a cloud architecture."
 author: "Clemens Schotte"
 date: 2021-04-06
 

@@ -1,0 +1,30 @@
+{{- $url := .Permalink -}}
+{{- $title := .Params.seoTitle | default .Title -}}
+{{- if eq .Kind "term" }}{{ $title = printf "%s %s" $title .Data.Singular }}{{ end -}}
+{{- $title = printf "%s — %s" $title site.Title -}}
+{{- if .IsHome }}{{ $title = printf "%s — %s" site.Title site.Params.tagline }}{{ end -}}
+{{- $description := partial "description.html" . -}}
+{{- $pager := partial "pager.html" . -}}
+{{- with $pager -}}
+  {{- if gt .PageNumber 1 -}}
+    {{- if $.IsHome }}{{ $title = printf "%s — Blog" site.Title }}{{ end -}}
+    {{- $url = absURL .URL -}}
+    {{- $title = printf "%s (page %d)" $title .PageNumber -}}
+    {{- $description = printf "Page %d of %d. %s" .PageNumber .TotalPages $description -}}
+  {{- end -}}
+{{- end -}}
+{{- $image := absURL site.Params.image -}}
+{{- $alt := site.Title -}}
+{{- $profile := in (slice "/about" "/resume") .Path -}}
+{{- if or $profile .IsHome }}{{ $image = absURL site.Params.home.avatar }}{{ end -}}
+{{- $resource := .Resources.GetMatch "featured-image*" -}}
+{{- with .Params.featuredImage }}{{ with $.Resources.GetMatch . }}{{ $resource = . }}{{ end }}{{ end -}}
+{{- with $resource -}}
+  {{- $alt = $.Params.featuredImageAlt | default $.Title -}}
+  {{- $image = .Permalink -}}
+  {{- if in (slice "image/jpeg" "image/png") .MediaType.String -}}
+    {{- $image = (.Fill "1200x630 jpg q80").Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "title" $title "description" $description "url" $url "image" $image "alt" $alt
+  "profile" $profile "post" (and .IsPage (eq .Section "posts")) "pager" $pager) -}}

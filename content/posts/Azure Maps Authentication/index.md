@@ -1,5 +1,7 @@
 ---
 title: "Azure Maps Web Application Authentication"
+description: "Secure an Azure Maps web application in .NET. Follow the authentication flow and use a managed identity to limit access to maps and private business data."
+technical: true
 author: "Clemens Schotte"
 date: 2022-08-15
 

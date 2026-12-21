@@ -1,5 +1,6 @@
 ---
 title: "My Home and Office Network Setup"
+description: "Inside my home and office network, from internet access and cabling to UniFi access points and the WiFi settings I use for reliable video calls from my desk."
 author: "Clemens Schotte"
 date: 2020-05-18
 

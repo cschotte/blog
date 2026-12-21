@@ -1,6 +1,7 @@
 ---
 title: "Introducing the Heat Map Layer in Azure Maps Visual for Power BI"
 seoTitle: "Azure Maps Heat Map Layer for Power BI"
+description: "Use the heat map layer in the Azure Maps visual for Power BI to see where points cluster and customise how the map displays the density of your location data."
 author: "Clemens Schotte"
 date: 2021-10-11
 

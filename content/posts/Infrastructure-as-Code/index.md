@@ -1,5 +1,7 @@
 ---
 title: "Infrastructure as Code"
+description: "A practical guide to provisioning infrastructure with code, covering Terraform, Azure Bicep, security practices and testing infrastructure changes on Azure."
+technical: true
 author: "Clemens Schotte"
 date: 2021-03-30
 

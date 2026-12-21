@@ -1,5 +1,6 @@
 ---
 title: "Zero Touch Deployment"
+description: "How application lifecycle management, automation and DevOps practices help teams release software with fewer manual steps and consistent environments."
 author: "Clemens Schotte"
 date: 2021-03-16
 

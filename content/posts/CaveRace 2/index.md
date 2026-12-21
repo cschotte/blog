@@ -1,6 +1,7 @@
 ---
 title: "Building CaveRace 2: From a Windows Phone Game to a Modern Indie Release"
 seoTitle: "CaveRace 2: From Windows Phone to Indie Release"
+description: "How I revisited my Windows Phone game, chose an engine for CaveRace 2 and kept the original levels while rethinking how the game should play on modern hardware."
 author: "Clemens Schotte"
 date: 2026-08-21
 lastmod: 2026-08-21

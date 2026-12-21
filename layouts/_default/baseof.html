@@ -12,8 +12,13 @@
       })();
     </script>
     {{- partial "head.html" . -}}
-    {{- partial "seo.html" . -}}
-    {{- partial "json-ld.html" . -}}
+    {{- if .Params.private }}{{ errorf "Mark private page %s draft before building" .Path }}{{ end -}}
+    {{- if and .IsPage .Params.author (ne .Params.author site.Params.author.name) }}
+      {{- errorf "Check authorship for %s before publishing" .Path -}}
+    {{- end -}}
+    {{- $metadata := partial "metadata.html" . -}}
+    {{- partial "seo.html" (dict "page" . "meta" $metadata) -}}
+    {{- if ne .Kind "404" }}{{ partial "json-ld.html" (dict "page" . "meta" $metadata) }}{{ end -}}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

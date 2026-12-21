@@ -1,35 +1,31 @@
-{{- $d := hugo.Data.llms -}}
-# {{ site.Params.author.name }} / clemens.ms
+{{- $author := partialCached "profile.html" . -}}
+# {{ site.Title }}
 
-> clemens.ms is the personal technical blog and professional website of {{ site.Params.author.name }}.
+> {{ $author.bio }}
 
-{{ $d.canonical_summary }}
+This is a personal site. Articles reflect the author's perspective at the time of writing. Use the profile and resume for current employment.
 
-## Professional Background
+## Profile
 
-{{ $d.navatron }}
-{{ range $d.navatron_focus }}- {{ . }}
-{{ end }}
-## Technical Expertise
+- [About]({{ $author.url }})
+- [Resume]({{ $author.resume }}): {{ (site.GetPage "/resume").Description }}
+- [GitHub]({{ site.Params.author.github }})
+- [LinkedIn]({{ site.Params.author.linkedin }})
 
-{{ range $d.technical_expertise }}- {{ . }}
-{{ end }}
-## Projects
-
-{{ range $d.projects }}- {{ .name }}{{ with .url }} ({{ . }}){{ end }}: {{ .summary | plainify | truncate 220 }}
-{{ end }}
-## Blog Topics
-
-{{- $cats := slice }}{{ range site.Taxonomies.categories.Alphabetical }}{{ $cats = $cats | append .Page.Title }}{{ end }}
-clemens.ms publishes technical notes and articles about {{ delimit $cats ", " }}, plus AI agents, MCP, retro computing, and independent software projects. Full tag list: {{ "/tags/" | absLangURL }}
-
-## Key Links
-
-- Website: {{ "/" | absLangURL }}
-- About: {{ "/about/" | absLangURL }}
-- Resume: {{ "/resume/" | absLangURL }}
-- Blog posts: {{ "/posts/" | absLangURL }}
-{{- range $d.external_links }}
-- {{ .name }}: {{ .url }}
+## Selected writing
+{{ range (where (where site.RegularPages "Section" "posts") "Params.selected" true).ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ partial "description.html" . }}
 {{- end }}
-- AI index: {{ "/ai-index.json" | absLangURL }}
+
+## Recent articles
+{{ range first 3 (where (where site.RegularPages "Section" "posts") "Params.selected" "!=" true).ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .PublishDate.Format "2006-01-02" }})
+{{- end }}
+
+## Browse
+
+- [All posts]({{ absURL "/posts/" }})
+- [Topics and articles]({{ absURL "/topics.json" }})
+- [Article index with summaries and canonical links]({{ absURL "/ai-index.json" }})
+- [Profile, resume and full articles in Markdown]({{ absURL "/llms-full.txt" }})
+- [RSS]({{ absURL "/index.xml" }})

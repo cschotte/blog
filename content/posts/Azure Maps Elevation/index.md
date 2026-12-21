@@ -1,6 +1,8 @@
 ---
 title: "Do I get wet feet? Draw a flood map using Azure Maps Elevation"
 seoTitle: "Draw Flood Maps with Azure Maps Elevation"
+description: "Draw a flood map with the Azure Maps web control and elevation data. Use the JavaScript example to explore low-lying land and water levels in the Netherlands."
+technical: true
 author: "Clemens Schotte"
 date: 2021-06-14
 

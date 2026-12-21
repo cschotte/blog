@@ -1,6 +1,7 @@
 ---
 title: "What are AI Agents and how Agentic AI transforms your Business"
 seoTitle: "AI Agents and Their Impact on Business"
+description: "What makes an AI agent different from a chatbot? Explore how language models, tools and business data come together to automate work in enterprise applications."
 author: "Clemens Schotte"
 date: 2025-07-24
 

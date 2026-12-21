@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  HUGO_VERSION: '0.165.0'
+  HUGO_VERSION: '0.172.4'
 
 jobs:
   build:
@@ -45,6 +45,9 @@ jobs:
 
       - name: Check meta descriptions
         run: python3 scripts/check_meta_descriptions.py public
+
+      - name: Check structured data, links, indexes and feeds
+        run: python3 scripts/check_discovery.py public
 
       - name: Save verified site
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -149,23 +152,32 @@ jobs:
             --no-wait \
             --only-show-errors
 
-      - name: Verify deployed homepage
+      - name: Verify deployed pages and discovery files
         if: steps.current.outputs.deploy == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          # Cache invalidation propagates asynchronously. Compare the served
-          # homepage with this build, rather than accepting any HTTP 200.
+          # Front Door invalidation is asynchronous. Retry only stale or unavailable files.
+          pending=(index.html about/index.html resume/index.html robots.txt sitemap.xml
+                   index.xml atom.xml index.json ai-index.json person.json projects.json
+                   topics.json llms.txt llms-full.txt)
           for attempt in $(seq 1 30); do
-            if curl --fail --silent --show-error --location --compressed \
-              --connect-timeout 10 --max-time 30 \
-              https://clemens.ms/ -o "${RUNNER_TEMP}/live-index.html" \
-              && cmp --silent public/index.html "${RUNNER_TEMP}/live-index.html"; then
-              echo "Deployed ${GITHUB_SHA} to https://clemens.ms/" >> "$GITHUB_STEP_SUMMARY"
+            retry=()
+            for file in "${pending[@]}"; do
+              url="https://clemens.ms/${file%index.html}"
+              if ! curl --fail --silent --show-error --location --compressed \
+                --connect-timeout 10 --max-time 30 "$url" -o "${RUNNER_TEMP}/live-file" \
+                || ! cmp --silent "public/$file" "${RUNNER_TEMP}/live-file"; then
+                retry+=("$file")
+              fi
+            done
+            if (( ${#retry[@]} == 0 )); then
+              echo "Verified ${GITHUB_SHA} pages and discovery files on https://clemens.ms/" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
-            echo "Waiting for the updated homepage (${attempt}/30)."
+            pending=("${retry[@]}")
+            echo "Waiting for ${pending[*]} ($attempt/30)."
             sleep 20
           done
-          echo '::error::The live homepage did not match the uploaded build within the verification window.'
+          echo "::error::Deployed files differ from the build: ${pending[*]}"
           exit 1

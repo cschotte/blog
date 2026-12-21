@@ -1,5 +1,6 @@
 ---
 title: "Azure Maps Weather Services adds three new services"
+description: "Explore the historical weather, air quality and tropical storm services added to Azure Maps and the location data developers can request from each weather API."
 author: "Clemens Schotte"
 date: 2022-01-27
 

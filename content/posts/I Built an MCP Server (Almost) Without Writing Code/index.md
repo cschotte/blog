@@ -1,5 +1,8 @@
 ---
 title: "I Built an MCP Server (Almost) Without Writing Code"
+description: "How I used GitHub Copilot to build an Azure Maps MCP server in .NET, chose which tools to expose to AI agents and reviewed the code behind each map query."
+selected: true
+technical: true
 author: "Clemens Schotte"
 date: 2025-08-11
 

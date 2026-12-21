@@ -1,6 +1,6 @@
 ---
 title: "Do We Still Need Programming Languages in the AI Era?"
-seoTitle: "Do We Still Need Programming Languages in the AI Era?"
+seoTitle: "Do We Still Need Programming Languages with AI?"
 description: "If AI agents write our software, why do they still need programming languages? A look at machine code, compilers, formal verification and the future of coding."
 author: "Clemens Schotte"
 date: 2026-12-06

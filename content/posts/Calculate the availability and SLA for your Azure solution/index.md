@@ -1,6 +1,8 @@
 ---
 title: "Calculate the availability and SLA for your Azure solution"
 seoTitle: "Calculate Azure Availability and Composite SLAs"
+description: "Calculate the theoretical availability of an Azure application by combining service-level agreements for components connected in series and in parallel."
+technical: true
 author: "Clemens Schotte"
 date: 2020-06-09
 

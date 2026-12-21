@@ -1,5 +1,7 @@
 ---
 title: "Azure DevOps Dashboard"
+description: "How to install and use an Azure DevOps dashboard for a large organisation, with a look at the architecture, the API behind the dashboard and the source code."
+technical: true
 author: "Clemens Schotte"
 date: 2021-06-15
 

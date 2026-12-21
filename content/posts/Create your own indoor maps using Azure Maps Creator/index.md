@@ -1,6 +1,8 @@
 ---
 title: "Create your own indoor maps using Azure Maps Creator"
 seoTitle: "Build Indoor Maps with Azure Maps Creator"
+description: "Turn a building floor plan into an indoor map with Azure Maps Creator and render it in a web application so visitors can explore individual floors and rooms."
+technical: true
 author: "Clemens Schotte"
 date: 2021-06-07
 

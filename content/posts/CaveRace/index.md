@@ -1,5 +1,7 @@
 ---
 title: "CaveRace: From a 1997 DOS Game to a Modern Rewrite"
+description: "How a maze game I wrote with fellow students in 1997 evolved from C and assembly on MS-DOS into a CaveRace release for Windows and macOS using Odin and raylib."
+selected: true
 author: "Clemens Schotte"
 date: 2020-06-04
 lastmod: 2026-08-13

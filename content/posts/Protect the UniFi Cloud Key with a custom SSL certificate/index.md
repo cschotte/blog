@@ -1,6 +1,8 @@
 ---
 title: "Protect the UniFi Cloud Key with a custom SSL certificate"
 seoTitle: "Secure a UniFi Cloud Key with a Custom SSL Cert"
+description: "Give a UniFi Cloud Key a custom hostname, add an SSL certificate and test the configuration so you can open the controller over HTTPS on your local network."
+technical: true
 author: "Clemens Schotte"
 date: 2020-06-03
 

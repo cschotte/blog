@@ -1,11 +1,14 @@
 ---
 title: "Resume Clemens Schotte"
+seoTitle: "Resume"
+description: "Read about Clemens Schotte leading Booking Maps at Booking.com, his role as Senior Program Manager for Azure Maps at Microsoft and his engineering career."
+earlierEmployers: ["Dropbox", "LogicaCMG", "Flink"]
 date: 2026-12-21
 draft: false
 
 comment: false
 
-tags: ["Resume", "CV", "About", "Profile"]
+tags: ["Resume", "CV", "About", "Profile", "Engineering Leadership", "Software Architecture", "Product Management"]
 ---
 
 [LinkedIn](https://www.linkedin.com/in/cschotte/) · [GitHub](https://github.com/cschotte) · [Email](mailto:clemens@navatron.com) · [About me](https://clemens.ms/about/)

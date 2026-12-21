@@ -1,5 +1,7 @@
 ---
 title: "Protecting and Hiding your Bing Maps Key"
+description: "How Bing Maps for Enterprise developers could restrict key usage by referrer or IP address and load the key at runtime instead of embedding it in the source."
+technical: true
 author: "Clemens Schotte"
 date: 2022-04-05
 
@@ -85,6 +87,6 @@ Next, we need to load the Bing Maps script and get the key from the API client-s
 </script>
 ```
   
-The browser will run this code and create at runtime in the DOM the same line of `<script>` tag we have seen at the beginning of this blog post to load Bing Maps and the Key. An additional advantage is that the Bing Maps key is not stored in the source code anymore and that you can use [IaC](/infrastructure-as-code) and build pipelines to deploy the solution.
+The browser will run this code and create at runtime in the DOM the same line of `<script>` tag we have seen at the beginning of this blog post to load Bing Maps and the Key. An additional advantage is that the Bing Maps key is not stored in the source code anymore and that you can use [IaC](/infrastructure-as-code/) and build pipelines to deploy the solution.
 
 > **Note:** Only hiding the Bing Maps key alone is not enough as a security measure. We recommend you still enable the security option in the Bing Maps Dev Center!

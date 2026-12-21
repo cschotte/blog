@@ -1,6 +1,9 @@
 ---
 title: "Building a personal AI chat assistant with semantic search"
 seoTitle: "Building an AI Chat Assistant with Semantic Search"
+description: "How I connected Hugo, n8n, Azure AI Search and Azure OpenAI to build a personal blog assistant that answers questions and cites the original articles it found."
+selected: true
+technical: true
 author: "Clemens Schotte"
 date: 2025-08-04
 

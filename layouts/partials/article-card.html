@@ -15,10 +15,10 @@
     <h2 class="post-card-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
     {{- partial "article-meta.html" (dict "page" $page "compact" true) -}}
     <p class="post-card-excerpt">{{ $page.Description | default $page.Summary | plainify | truncate 160 }}</p>
-    {{- with $page.Params.tags }}
+    {{- with $page.GetTerms "tags" }}
     <ul class="tag-list">
       {{- range . }}
-      <li><a href="{{ (path.Join "/tags" . | urlize) | relLangURL }}">{{ . }}</a></li>
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{- end }}
     </ul>
     {{- end }}

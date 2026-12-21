@@ -1,5 +1,6 @@
 ---
 title: "Upgrading my Amiga 1200 in the year 2020"
+description: "Revisiting my Commodore Amiga 1200 after almost 30 years, from updating Kickstart and Workbench to choosing new hardware and software for a classic computer."
 author: "Clemens Schotte"
 date: 2020-06-17
 

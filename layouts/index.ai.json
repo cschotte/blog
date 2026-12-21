@@ -1,0 +1,29 @@
+{{- $author := partialCached "profile.html" . -}}
+{{- $articles := slice -}}
+{{- range (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- $related := slice -}}
+  {{- range partial "related.html" . }}{{ $related = $related | append .Permalink }}{{ end -}}
+  {{- $articles = $articles | append (dict "id" (printf "%s#blogposting" .Permalink)
+    "url" .Permalink "markdown" (.OutputFormats.Get "markdown").Permalink "title" .Title
+    "summary" (partial "description.html" .) "author" $author.id "language" .Language.Lang
+    "published" (.PublishDate.Format "2006-01-02T15:04:05Z07:00") "modified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "categories" (.Params.categories | default slice) "tags" (.Params.tags | default slice) "related" $related) -}}
+{{- end -}}
+{{- $pages := slice -}}
+{{- range slice "/about" "/resume" "/posts" "/categories" "/tags" -}}
+  {{- with site.GetPage . -}}
+    {{- $entry := dict "name" .Title "url" .Permalink "description" .Description -}}
+    {{- if .IsPage -}}
+      {{- $entry = merge $entry (dict "modified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+        "markdown" (.OutputFormats.Get "markdown").Permalink) -}}
+    {{- end -}}
+    {{- $pages = $pages | append $entry -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "schemaVersion" 2 "site" (dict "name" site.Title "url" site.BaseURL "description" site.Params.description "language" site.Language.Lang)
+  "author" $author "important_pages" $pages "articles" $articles
+  "feeds" (dict "rss" (absURL "/index.xml") "atom" (absURL "/atom.xml") "json_content_index" (absURL "/index.json")
+    "sitemap" (absURL "/sitemap.xml") "robots" (absURL "/robots.txt"))
+  "ai_press_kit" (dict "llms" (absURL "/llms.txt") "llms_full" (absURL "/llms-full.txt")
+    "person" (absURL "/person.json") "projects" (absURL "/projects.json") "topics" (absURL "/topics.json") "ai_index" (absURL "/ai-index.json"))
+  | jsonify -}}

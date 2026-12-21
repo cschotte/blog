@@ -1,5 +1,7 @@
 ---
 title: "Managed Identities for Azure Maps"
+description: "Set up managed identities for Azure Maps and learn how applications can access mapping services without having to manage a shared subscription key in code."
+technical: true
 author: "Clemens Schotte"
 date: 2021-10-31
 

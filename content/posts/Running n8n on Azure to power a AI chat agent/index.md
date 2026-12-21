@@ -1,5 +1,7 @@
 ---
 title: "Running n8n on Azure to power a AI chat agent"
+description: "Deploy n8n on Azure Container Apps with PostgreSQL and private networking. Follow the PowerShell steps I used to host the AI assistant for my personal blog."
+technical: true
 author: "Clemens Schotte"
 date: 2025-07-30
 

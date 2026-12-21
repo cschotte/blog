@@ -3,15 +3,15 @@ baseURL = "https://clemens.ms"
 
 defaultContentLanguage = "en"
 
-[languages.en]
-label = "English"
-locale = "en-US"
-
 copyright = "Copyright by Clemens Schotte."
 
 enableRobotsTXT = true
 enableGitInfo = false
 enableEmoji = true
+
+[languages.en]
+label = "English"
+locale = "en-US"
 
 [pagination]
   pagerSize = 12
@@ -41,19 +41,20 @@ enableEmoji = true
 
 [params]
   title = "Clemens Schotte"
-  tagline = "Software engineering, cloud, and retro computing"
-  description = "Clemens Schotte shares practical projects and insights on Azure, AI, software engineering, mapping, home networking, solar energy, and retro game development."
+  tagline = "Maps, product leadership and software engineering"
+  description = "Clemens Schotte’s personal blog on mapping platforms, product strategy and software engineering, from Azure Maps and cloud architecture to AI and retro games."
   image = "/icons/logo.png"
   since = 2020
 
   [params.author]
     name = "Clemens Schotte"
     email = "clemens@navatron.com"
+    github = "https://github.com/cschotte"
+    linkedin = "https://www.linkedin.com/in/cschotte/"
 
   [params.home]
     avatar = "/images/clemens.jpg"
-    title = "Hi! I'm Clemens Schotte,"
-    subtitle = "Enthusiastic storyteller with a passion for technology"
+    title = "Hi! I'm Clemens Schotte."
     paginate = 6
 
   [params.giscus]
@@ -100,13 +101,13 @@ enableEmoji = true
   posts = ":contentbasename"
 
 [mediaTypes]
-  [mediaTypes."text/plain"]
+  [mediaTypes."text/markdown"]
     suffixes = ["md"]
   [mediaTypes."text/x-llms"]
     suffixes = ["txt"]
 
 [outputFormats.MarkDown]
-  mediaType = "text/plain"
+  mediaType = "text/markdown"
   isPlainText = true
   isHTML = false
 
@@ -124,8 +125,41 @@ enableEmoji = true
   isHTML = false
   notAlternative = true
 
+[outputFormats.AI]
+  mediaType = "application/json"
+  baseName = "ai-index"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.PERSON]
+  mediaType = "application/json"
+  baseName = "person"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.TOPICS]
+  mediaType = "application/json"
+  baseName = "topics"
+  isPlainText = true
+  notAlternative = true
+
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+
+[outputFormats.ATOM]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+
+[related]
+  includeNewer = true
+  threshold = 50
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+    toLower = true
+
 [outputs]
-  home = ["HTML", "RSS", "JSON", "LLMS", "LLMSFULL", "ROBOTS"]
+  home = ["HTML", "RSS", "ATOM", "JSON", "AI", "PERSON", "TOPICS", "LLMS", "LLMSFULL", "ROBOTS"]
   page = ["HTML", "MarkDown"]
   section = ["HTML", "RSS"]
   taxonomy = ["HTML", "RSS"]
@@ -143,7 +177,7 @@ enableEmoji = true
     urls = ['.*']
 
 [frontmatter]
-  date = [":default", ":filename", ":fileModTime"]
+  date = [":default", ":filename"]
   lastmod = ["lastmod", ":default"]
-  publishDate = [":default", ":filename", ":fileModTime"]
+  publishDate = [":default", ":filename"]
   expiryDate = [":default"]

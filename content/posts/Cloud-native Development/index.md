@@ -1,6 +1,8 @@
 ---
 title: "Cloud-native development with containers and microservices"
 seoTitle: "Cloud-Native Containers and Microservices"
+description: "What changes when teams move to containers and microservices? Explore twelve-factor apps, automation and the engineering work behind cloud-native software."
+selected: true
 author: "Clemens Schotte"
 date: 2021-03-18
 

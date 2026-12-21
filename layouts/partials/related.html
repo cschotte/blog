@@ -1,0 +1,2 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- return (first 3 ($posts.Related .)) -}}

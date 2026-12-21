@@ -1,0 +1,27 @@
+{{/* Keep the visible resume headings and dates authoritative. Reject ambiguous updates. */}}
+{{- $about := site.GetPage "/about" -}}
+{{- $resume := site.GetPage "/resume" -}}
+{{- $current := dict -}}
+{{- $previous := slice -}}
+{{- $employers := $resume.Params.earlierEmployers -}}
+{{- $roles := findRESubmatch `(?m)^### (.+?) · (.+)\n\n(.+?) – (.+)\n\n([^\n]+)` $resume.RawContent -}}
+{{- if ne (len $roles) (len (findRE `(?m)^### .* · ` $resume.RawContent)) -}}
+  {{- errorf "Check the employer, title and date range for each resume role" -}}
+{{- end -}}
+{{- range $roles -}}
+  {{- $role := dict "employer" (index . 1) "title" (index . 2) "start" (index . 3) "end" (index . 4)
+      "description" (index . 5 | markdownify | plainify | htmlUnescape) -}}
+  {{- if eq $role.end "present" -}}
+    {{- if $current }}{{ errorf "Multiple current resume roles" }}{{ end -}}
+    {{- $current = $role -}}
+  {{- else -}}
+    {{- $previous = $previous | append $role -}}
+    {{- $employers = $employers | append $role.employer -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $current }}{{ errorf "Missing current resume role ending in – present" }}{{ end -}}
+{{- return (dict "id" (absURL "/#clemens-schotte") "name" site.Params.author.name
+  "url" $about.Permalink "resume" $resume.Permalink "image" (absURL site.Params.home.avatar)
+  "bio" $about.Description "current" $current "previous" $previous
+  "formerEmployers" (complement (slice $current.employer) (uniq $employers))
+  "expertise" $about.Params.expertise "sameAs" (slice site.Params.author.github site.Params.author.linkedin)) -}}

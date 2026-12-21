@@ -1,0 +1,9 @@
+{{- $text := .RawContent | strings.TrimSpace -}}
+{{- $text = replaceRE `{{< youtube id="([^"]+)"[^>]*>}}` "[Video](https://www.youtube.com/watch?v=$1)" $text -}}
+{{- $text = replaceRE `\]\(/([^/])` (printf "](%s${1}" site.BaseURL) $text -}}
+{{- $text = replaceRE `\]\(([\w.-]+\.(?:jpg|jpeg|png|gif|svg|webp|pptx|json|ps1))\)` (printf "](%s${1})" .Permalink) $text -}}
+# {{ .Title }}
+
+[{{ site.Params.author.name }}]({{ .Permalink }}) · {{ .PublishDate.Format "2006-01-02" }}{{ if not (.Lastmod.Equal .PublishDate) }} · Updated {{ .Lastmod.Format "2006-01-02" }}{{ end }}
+
+{{ $text }}

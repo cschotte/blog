@@ -1,6 +1,8 @@
 ---
 title: "Use Azure Maps to calculate an isochrone to reach your customers"
 seoTitle: "Reach Customers with Azure Maps Isochrones"
+description: "Which customers live within a 15-minute drive of a store? Combine Azure Maps route ranges, address search and a point-in-polygon test to find out in code."
+technical: true
 author: "Clemens Schotte"
 date: 2021-09-21
 

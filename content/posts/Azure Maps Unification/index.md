@@ -1,5 +1,6 @@
 ---
 title: "Introducing the Unified Azure Maps Experience"
+description: "What the unification of Bing Maps for Enterprise and Azure Maps meant for developers, with a guide to planning a move to Microsoft’s mapping platform on Azure."
 author: "Clemens Schotte"
 date: 2024-05-21
 

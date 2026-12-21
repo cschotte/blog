@@ -1,5 +1,6 @@
 ---
 title: "Free and Built-In TLS/SSL certificates in Azure"
+description: "Compare free TLS certificates from Let’s Encrypt with built-in certificate options on Azure and see when it makes sense to bring your own certificate for HTTPS."
 author: "Clemens Schotte"
 date: 2020-06-18
 

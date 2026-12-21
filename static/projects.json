@@ -2,9 +2,9 @@
   "projects": [
     {
       "name": "CaveRace",
-      "short_description": "A classic maze-based MS-DOS game originally developed in 1997.",
+      "short_description": "A maze game I built with fellow students in 1997 and later rewrote in Odin.",
       "long_description": "CaveRace is a maze-based video game Clemens Schotte developed in 1997 with other students. It was inspired by Dyna Blaster/Bomberman-style gameplay. The MS-DOS version was written mainly in Borland C 3.1, with some graphics routines in x86 assembly language, and targets VGA 320x200 Mode 13h on MS-DOS. The game includes levels, tile-based graphics originally created on an Amiga using Deluxe Paint, keyboard and mouse input, and a MapEditor. Clemens also notes Windows and Windows Phone 7 versions written in C# using DirectX graphics.",
-      "status": "Open source MS-DOS version available; historical/personal project with later Windows and Windows Phone versions mentioned.",
+      "status": "CaveRace 1.5.1 runs on Windows and macOS. The original source and later versions are archived on GitHub.",
       "technologies": [
         "Borland C 3.1",
         "C",
@@ -13,10 +13,15 @@
         "VGA Mode 13h",
         "C#",
         "DirectX",
-        "Windows Phone 7"
+        "Windows Phone 7",
+        "Odin",
+        "raylib"
       ],
       "links": [
-        "https://caverace.com/"
+        "https://caverace.com/",
+        "https://clemens.ms/caverace/",
+        "https://clemens.ms/caverace2026/",
+        "https://clemens.ms/caverace-2/"
       ],
       "screenshots": [
         "https://clemens.ms/caverace/demo1.png",

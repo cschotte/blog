@@ -1,5 +1,7 @@
 ---
 title: "What is it to be a Program Manager at Microsoft?"
+description: "What does a Program Manager at Microsoft do? I draw on my work to explain how customer research, business priorities and engineering decisions shape a product."
+selected: true
 author: "Clemens Schotte"
 date: 2024-04-11
 
