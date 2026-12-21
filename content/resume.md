@@ -8,10 +8,6 @@ comment: false
 tags: ["Resume", "CV", "About", "Profile"]
 ---
 
-# Clemens Schotte
-
-**Lead, Booking Maps at Booking.com** · The Hague, Netherlands
-
 [LinkedIn](https://www.linkedin.com/in/cschotte/) · [GitHub](https://github.com/cschotte) · [Email](mailto:clemens@navatron.com) · [About me](https://clemens.ms/about/)
 
 I’m a product leader and software architect with 25+ years of experience building software. At Microsoft, I helped developers bring location data into business applications through Azure Maps. Today, I lead Booking Maps at Booking.com.

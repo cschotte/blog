@@ -6,8 +6,6 @@ comment: false
 tags: ["About", "Profile", "LinkedIn", "Clemens Schotte"]
 ---
 
-# About me
-
 Hi, I’m Clemens Schotte. I lead **Booking Maps at [Booking.com](https://www.booking.com/)**.
 
 Imagine you’re booking a ski holiday. You’ve found a lovely hotel, and the map says it’s 300 metres from the nearest lift. Great. Now try walking those 300 metres in ski boots, carrying your skis, only to discover that the entrance is on the other side of the river.
