@@ -3,7 +3,7 @@
   <img src="{{ site.Params.home.avatar }}" width="80" height="80" alt="{{ site.Params.author.name }}" loading="eager">
   <div>
     <h1>{{ site.Params.home.title }}</h1>
-    {{ with (partialCached "profile.html" .).current }}<p>{{ .title }} at {{ .employer }}</p>{{ end }}
+    {{ with site.Params.home.subtitle }}<p>{{ . }}</p>{{ end }}
     <p class="profile-links">
       <a href="/about/">About</a>
       <a href="/resume/">Resume</a>

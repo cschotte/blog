@@ -55,6 +55,7 @@ locale = "en-US"
   [params.home]
     avatar = "/images/clemens.jpg"
     title = "Hi! I'm Clemens Schotte."
+    subtitle = "I work on maps at Booking.com and build retro games for fun."
     paginate = 6
 
   [params.giscus]
